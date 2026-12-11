@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bubble Town – Vrolijke video's voor kinderen</title>
+  <meta name="description" content="Welkom in Bubble Town! Vrolijke video's voor kinderen vol liedjes, kleuren en avontuur.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: "Fredoka", "Baloo 2", "Comic Sans MS", "Arial Rounded MT Bold", sans-serif;
+      background: linear-gradient(to bottom, #bfe6ff 0%, #d9f1ff 55%, #eaf8ff 100%);
+      color: #1f4e79;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* ---------- Belletjes ---------- */
+    .bubbles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -120px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(255, 255, 255, 0.35) 18%,
+        rgba(180, 225, 255, 0.25) 55%,
+        rgba(255, 182, 230, 0.35) 80%,
+        rgba(255, 255, 255, 0.6) 100%);
+      box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.8), 0 0 6px rgba(120, 190, 255, 0.3);
+      animation: rise linear infinite, sway ease-in-out infinite alternate;
+    }
+
+    @keyframes rise {
+      0%   { transform: translateY(0); opacity: 0; }
+      8%   { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateY(calc(-100vh - 160px)); opacity: 0; }
+    }
+
+    @keyframes sway {
+      from { margin-left: -18px; }
+      to   { margin-left: 18px; }
+    }
+
+    /* ---------- Wolkjes ---------- */
+    .cloud {
+      position: absolute;
+      background: #fff;
+      border-radius: 100px;
+      opacity: 0.85;
+      z-index: 0;
+      animation: drift linear infinite;
+    }
+    .cloud::before, .cloud::after {
+      content: "";
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+    }
+    .cloud::before { width: 50%; height: 140%; top: -60%; left: 15%; }
+    .cloud::after  { width: 40%; height: 120%; top: -45%; right: 12%; }
+
+    .cloud.c1 { width: 160px; height: 46px; top: 8%;  left: -200px; animation-duration: 70s; }
+    .cloud.c2 { width: 110px; height: 34px; top: 22%; left: -200px; animation-duration: 95s; animation-delay: -40s; }
+    .cloud.c3 { width: 200px; height: 56px; top: 14%; left: -260px; animation-duration: 120s; animation-delay: -80s; }
+
+    @keyframes drift {
+      from { transform: translateX(0); }
+      to   { transform: translateX(calc(100vw + 300px)); }
+    }
+
+    /* ---------- Inhoud ---------- */
+    main {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      padding: 9vh 1.5rem 260px;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 11vw, 8rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 span {
+      display: inline-block;
+      color: var(--c);
+      text-shadow:
+        0 4px 0 rgba(255, 255, 255, 0.9),
+        0 8px 16px rgba(31, 78, 121, 0.25);
+      animation: bounce 2.6s ease-in-out infinite;
+      animation-delay: var(--d);
+    }
+    h1 .space { width: 0.35em; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-10px) rotate(-3deg); }
+    }
+
+    .welcome {
+      max-width: 620px;
+      font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+      line-height: 1.55;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 1.25rem 1.75rem;
+      border-radius: 28px;
+      box-shadow: 0 8px 24px rgba(31, 78, 121, 0.12);
+      margin-bottom: 2.25rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: inherit;
+      font-size: clamp(1.3rem, 3.4vw, 1.9rem);
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      background: linear-gradient(to bottom, #ff6fa9, #ff3d7f);
+      padding: 1.1rem 2.6rem;
+      border-radius: 999px;
+      border: 5px solid #fff;
+      box-shadow: 0 8px 0 #d42a66, 0 14px 28px rgba(212, 42, 102, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    .button:hover, .button:focus-visible {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 12px 0 #d42a66, 0 20px 32px rgba(212, 42, 102, 0.4);
+      animation-play-state: paused;
+      outline: none;
+    }
+    .button:focus-visible { border-color: #ffe14d; }
+    .button:active {
+      transform: translateY(4px);
+      box-shadow: 0 4px 0 #d42a66, 0 8px 16px rgba(212, 42, 102, 0.3);
+    }
+    .button .play {
+      width: 0; height: 0;
+      border-top: 0.45em solid transparent;
+      border-bottom: 0.45em solid transparent;
+      border-left: 0.7em solid #fff;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.05); }
+    }
+
+    /* ---------- Huisjes ---------- */
+    .town {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: 230px;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .town svg { width: 100%; height: 100%; display: block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bubble, .cloud, h1 span, .button { animation: none !important; }
+      .bubble { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+
+  <main>
+    <h1 aria-label="Bubble Town">
+      <span style="--c:#ff4f8b; --d:0s">B</span><span style="--c:#ff9f1c; --d:.1s">u</span><span style="--c:#ffcc00; --d:.2s">b</span><span style="--c:#3cc46b; --d:.3s">b</span><span style="--c:#2fa8ff; --d:.4s">l</span><span style="--c:#8b5cf6; --d:.5s">e</span><span class="space"></span><span style="--c:#ff4f8b; --d:.6s">T</span><span style="--c:#ff9f1c; --d:.7s">o</span><span style="--c:#3cc46b; --d:.8s">w</span><span style="--c:#2fa8ff; --d:.9s">n</span>
+    </h1>
+
+    <p class="welcome">
+      Welkom in Bubble Town! 🫧 Hier zweven de belletjes door de lucht en is
+      er elke dag iets nieuws te beleven. Kijk mee naar vrolijke liedjes,
+      grappige avonturen en kleurrijke filmpjes voor kleine ontdekkers.
+    </p>
+
+    <a class="button" href="https://www.youtube.com/@BubbleTown5" target="_blank" rel="noopener noreferrer">
+      <span class="play" aria-hidden="true"></span>
+      Bekijk onze video's
+    </a>
+  </main>
+
+  <!-- Kleurige huisjes onderaan -->
+  <div class="town" aria-hidden="true">
+    <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- heuvels -->
+      <path d="M0 170 Q 150 120 300 165 T 600 160 T 900 155 T 1200 165 V230 H0 Z" fill="#8fd98a"/>
+      <path d="M0 195 Q 200 165 400 192 T 800 188 T 1200 192 V230 H0 Z" fill="#6cc56a"/>
+
+      <!-- huisje 1: roze -->
+      <g transform="translate(40 92)">
+        <rect x="0" y="45" width="110" height="85" rx="8" fill="#ff8fb8"/>
+        <path d="M-12 50 L55 0 L122 50 Z" fill="#e0457b" stroke="#e0457b" stroke-width="6" stroke-linejoin="round"/>
+        <rect x="40" y="82" width="30" height="48" rx="15" fill="#ffd166"/>
+        <circle cx="64" cy="108" r="3" fill="#b5651d"/>
+        <rect x="12" y="62" width="22" height="22" rx="5" fill="#d8f3ff" stroke="#fff" stroke-width="3"/>
+        <rect x="76" y="62" width="22" height="22" rx="5" fill="#d8f3ff" stroke="#fff" stroke-width="3"/>
+      </g>
+
+      <!-- huisje 2: geel, hoog -->
+      <g transform="translate(190 52)">
+        <rect x="0" y="50" width="95" height="125" rx="8" fill="#ffd84d"/>
+        <path d="M-10 55 L47.5 0 L105 55 Z" fill="#ff8c42" stroke="#ff8c42" stroke-width="6" stroke-linejoin="round"/>
+        <rect x="70" y="10" width="14" height="30" fill="#c0503a"/>
+        <circle cx="47.5" cy="80" r="14" fill="#d8f3ff" stroke="#fff" stroke-width="3"/>
+        <rect x="32" y="128" width="30" height="47" rx="15" fill="#2fa8ff"/>
+      </g>
+
+      <!-- huisje 3: blauw, breed -->
+      <g transform="translate(330 98)">
+        <rect x="0" y="40" width="140" height="90" rx="8" fill="#5ec4ff"/>
+        <path d="M-12 45 Q70 -25 152 45 Z" fill="#8b5cf6"/>
+        <rect x="55" y="80" width="32" height="50" rx="16" fill="#ff6fa9"/>
+        <rect x="14" y="62" width="26" height="24" rx="6" fill="#fff7c2" stroke="#fff" stroke-width="3"/>
+        <rect x="100" y="62" width="26" height="24" rx="6" fill="#fff7c2" stroke="#fff" stroke-width="3"/>
+      </g>
+
+      <!-- boom -->
+      <g transform="translate(500 110)">
+        <rect x="18" y="45" width="14" height="60" rx="5" fill="#a0673b"/>
+        <circle cx="25" cy="35" r="34" fill="#3cc46b"/>
+        <circle cx="12" cy="28" r="5" fill="#ff4f8b"/>
+        <circle cx="38" cy="42" r="5" fill="#ff4f8b"/>
+      </g>
+
+      <!-- huisje 4: groen -->
+      <g transform="translate(580 80)">
+        <rect x="0" y="50" width="105" height="105" rx="8" fill="#7ee08a"/>
+        <path d="M-12 55 L52.5 0 L117 55 Z" fill="#2fa8ff" stroke="#2fa8ff" stroke-width="6" stroke-linejoin="round"/>
+        <circle cx="52.5" cy="32" r="9" fill="#d8f3ff" stroke="#fff" stroke-width="3"/>
+        <rect x="14" y="70" width="24" height="24" rx="5" fill="#d8f3ff" stroke="#fff" stroke-width="3"/>
+        <rect x="66" y="70" width="24" height="24" rx="5" fill="#d8f3ff" stroke="#fff" stroke-width="3"/>
+        <rect x="38" y="106" width="30" height="49" rx="15" fill="#ff9f1c"/>
+      </g>
+
+      <!-- huisje 5: paars -->
+      <g transform="translate(720 100)">
+        <rect x="0" y="45" width="100" height="90" rx="8" fill="#b794f6"/>
+        <path d="M-12 50 L50 0 L112 50 Z" fill="#ffcc00" stroke="#ffcc00" stroke-width="6" stroke-linejoin="round"/>
+        <rect x="35" y="88" width="30" height="47" rx="15" fill="#3cc46b"/>
+        <rect x="12" y="62" width="20" height="20" rx="5" fill="#fff7c2" stroke="#fff" stroke-width="3"/>
+        <rect x="68" y="62" width="20" height="20" rx="5" fill="#fff7c2" stroke="#fff" stroke-width="3"/>
+      </g>
+
+      <!-- huisje 6: oranje, hoog -->
+      <g transform="translate(855 60)">
+        <rect x="0" y="50" width="90" height="120" rx="8" fill="#ffad5c"/>
+        <path d="M-10 55 L45 0 L100 55 Z" fill="#e0457b" stroke="#e0457b" stroke-width="6" stroke-linejoin="round"/>
+        <rect x="14" y="70" width="22" height="22" rx="5" fill="#d8f3ff" stroke="#fff" stroke-width="3"/>
+        <rect x="54" y="70" width="22" height="22" rx="5" fill="#d8f3ff" stroke="#fff" stroke-width="3"/>
+        <rect x="30" y="122" width="30" height="48" rx="15" fill="#8b5cf6"/>
+      </g>
+
+      <!-- huisje 7: rood -->
+      <g transform="translate(985 95)">
+        <rect x="0" y="45" width="120" height="90" rx="8" fill="#ff6b6b"/>
+        <path d="M-12 50 Q60 -20 132 50 Z" fill="#3cc46b"/>
+        <rect x="45" y="85" width="30" height="50" rx="15" fill="#ffd166"/>
+        <rect x="12" y="62" width="24" height="22" rx="5" fill="#d8f3ff" stroke="#fff" stroke-width="3"/>
+        <rect x="84" y="62" width="24" height="22" rx="5" fill="#d8f3ff" stroke="#fff" stroke-width="3"/>
+      </g>
+
+      <!-- bloemetjes -->
+      <g fill="#ffcc00">
+        <circle cx="170" cy="215" r="5"/><circle cx="315" cy="212" r="5"/>
+        <circle cx="560" cy="218" r="5"/><circle cx="830" cy="214" r="5"/>
+        <circle cx="1140" cy="216" r="5"/>
+      </g>
+      <g fill="#ff4f8b">
+        <circle cx="120" cy="222" r="4"/><circle cx="480" cy="220" r="4"/>
+        <circle cx="700" cy="222" r="4"/><circle cx="960" cy="220" r="4"/>
+      </g>
+    </svg>
+  </div>
+
+  <script>
+    // Maak zwevende belletjes die langzaam omhoog bewegen
+    (function () {
+      var container = document.getElementById("bubbles");
+      var aantal = window.innerWidth < 600 ? 14 : 26;
+
+      for (var i = 0; i < aantal; i++) {
+        var b = document.createElement("span");
+        b.className = "bubble";
+        var size = 18 + Math.random() * 70;
+        var rise = 14 + Math.random() * 16;   // 14–30 seconden: langzaam
+        var sway = 3 + Math.random() * 3;
+        b.style.width = size + "px";
+        b.style.height = size + "px";
+        b.style.left = (Math.random() * 100) + "%";
+        b.style.animationDuration = rise + "s, " + sway + "s";
+        b.style.animationDelay = (-Math.random() * rise) + "s, " + (-Math.random() * sway) + "s";
+        container.appendChild(b);
+      }
+    })();
+  </script>
+</body>
+</html>
